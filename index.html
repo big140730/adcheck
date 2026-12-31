@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://big140730.github.io/adcheck/assets/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233182F6'/%3E%3Cpath d='M7.5 16.8l5.4 5.2 11-11.6' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"애드체크 AdCheck","url":"https://big140730.github.io/adcheck/","email":"big140730@gmail.com","founder":{"@type":"Person","name":"김민준"},"areaServed":"KR","serviceType":"AI 광고 규제 전수 점검 및 합법 대체 소재 제작","description":"식약처·공정위 공개 기준으로 AI 광고 소재를 매월 전수 점검하고 합법 대체 소재를 제작합니다.","offers":[{"@type":"Offer","name":"진단 단건","price":"190000","priceCurrency":"KRW"},{"@type":"Offer","name":"월간 리테이너","price":"500000","priceCurrency":"KRW"},{"@type":"Offer","name":"집중형","price":"900000","priceCurrency":"KRW"}]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"애드체크 AdCheck","url":"https://big140730.github.io/adcheck/","email":"big140730@gmail.com","founder":{"@type":"Person","name":"김민준"},"areaServed":"KR","serviceType":"AI 광고 규제 전수 점검 및 합법 대체 소재 제작","description":"식약처·공정위 공개 기준으로 AI 광고 소재를 매월 전수 점검하고 합법 대체 소재를 제작합니다.","sameAs":["https://kmong.com/gig/1026136"],"offers":[{"@type":"Offer","name":"진단 단건","price":"190000","priceCurrency":"KRW","url":"https://kmong.com/gig/1026136"},{"@type":"Offer","name":"월간 리테이너","price":"500000","priceCurrency":"KRW","url":"https://kmong.com/gig/1026136"},{"@type":"Offer","name":"집중형","price":"900000","priceCurrency":"KRW","url":"https://kmong.com/gig/1026136"}]}
 </script>
 <style>
 @font-face{font-family:'Pretendard';src:url('assets/fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
@@ -174,6 +174,12 @@ h1 .blue{color:var(--blue);}
 .apply-bar .txt span{display:block;font-weight:500;font-size:13.5px;color:var(--muted2);margin-top:2px;}
 .apply-bar .btns{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto;}
 .apply-bar .btn{flex:1 1 auto;}
+.tier .desc{flex:1 1 auto;}
+.tier .tier-cta{margin-top:16px;width:100%;padding:11px 12px;font-size:14.5px;border-radius:12px;}
+.kmong-note{margin-top:14px;font-size:13.5px;color:var(--muted2);letter-spacing:-0.02em;font-weight:500;text-align:center;line-height:1.55;}
+.kmong-note a{color:var(--blue-dark);font-weight:700;text-decoration:underline;}
+.topbar .cta-group{display:flex;align-items:center;gap:8px;flex:none;}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px;}
 
 /* ---------- legal ---------- */
 .legal{margin-top:44px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;}
@@ -213,6 +219,7 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
   .hero{padding:34px 0 14px;}
   h1{margin-top:14px;}
   .hero-cta .btn{flex:1 1 100%;}
+  .topbar .cta-group .btn-ghost{display:none;}
   .fact{display:block;}
   .fact .num{display:block;}
   .fact .lab{margin-top:8px;}
@@ -247,7 +254,10 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
       <span class="mark"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.5 11.6L12.8 4.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span class="ko">애드체크</span><span class="en">AdCheck</span>
     </a>
-    <a class="btn btn-blue btn-sm" href="mailto:big140730@gmail.com?subject=%5B%EC%95%A0%EB%93%9C%EC%B2%B4%ED%81%AC%5D%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%95%A0%EB%93%9C%EC%B2%B4%ED%81%AC%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%AA%85%3A%20%0D%0A%EC%A0%90%EA%B2%80%20%EB%B0%9B%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%A7%81%ED%81%AC%201%EA%B1%B4%3A%20%0D%0A">무료 1건 진단</a>
+    <div class="cta-group">
+      <a class="btn btn-ghost btn-sm" href="https://kmong.com/gig/1026136" target="_blank" rel="noopener">크몽에서 주문</a>
+      <a class="btn btn-blue btn-sm" href="mailto:big140730@gmail.com?subject=%5B%EC%95%A0%EB%93%9C%EC%B2%B4%ED%81%AC%5D%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%95%A0%EB%93%9C%EC%B2%B4%ED%81%AC%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%AA%85%3A%20%0D%0A%EC%A0%90%EA%B2%80%20%EB%B0%9B%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%A7%81%ED%81%AC%201%EA%B1%B4%3A%20%0D%0A">무료 1건 진단</a>
+    </div>
   </div>
 </header>
 
@@ -258,10 +268,11 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
       <h1>AI 광고, 매월 전수 점검하고<br><span class="blue">합법 소재로 다시 만듭니다</span></h1>
       <p class="sub"><b>월 50만 원</b> · 전수 점검 + 합법 대체 소재 월 5편 · <b>무료 1건 샘플 진단</b></p>
       <div class="hero-cta">
-        <a class="btn btn-blue btn-lg" href="#check">3초 자가진단 해보기</a>
+        <a class="btn btn-blue btn-lg" href="https://kmong.com/gig/1026136" target="_blank" rel="noopener">크몽에서 바로 주문 · 19만 원부터</a>
+        <a class="btn btn-ghost btn-lg" href="#check">3초 자가진단 해보기</a>
         <a class="btn btn-ghost btn-lg" href="assets/adcheck_proposal_20261230.pdf" target="_blank" rel="noopener">제안서 PDF 보기</a>
       </div>
-      <p class="hero-note">로그인·회원가입 없음 · 자가진단은 서버로 아무것도 보내지 않습니다.</p>
+      <p class="hero-note">로그인·회원가입 없음 · 자가진단은 서버로 아무것도 보내지 않습니다 · 결제는 크몽 안전결제.</p>
     </div>
   </section>
 
@@ -375,19 +386,23 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
           <div class="name">진단 단건</div>
           <div class="amount">19만<span>원</span></div>
           <div class="desc">게시 중인 소재 <b>최대 10건</b> 점검 리포트 1회 + 고칠 문구 예시</div>
+          <a class="btn btn-ghost tier-cta" href="https://kmong.com/gig/1026136" target="_blank" rel="noopener">크몽에서 주문 · 19만 원</a>
         </div>
         <div class="tier main">
           <div class="badge">추천</div>
           <div class="name">월간 리테이너</div>
           <div class="amount">월 50만<span>원</span></div>
           <div class="desc"><b>매월 전수 점검</b> + <b>대체 소재 5편</b> 리메이크 + 월간 리포트 + 긴급 소재 알림</div>
+          <a class="btn btn-blue tier-cta" href="https://kmong.com/gig/1026136" target="_blank" rel="noopener">크몽에서 주문 · 월 50만 원</a>
         </div>
         <div class="tier">
           <div class="name">집중형</div>
           <div class="amount">월 90만<span>원</span></div>
           <div class="desc">리테이너 전부 + 소재 <b>10편</b> + <b>주간 모니터링</b>(주 1회 점검·요약)</div>
+          <a class="btn btn-ghost tier-cta" href="https://kmong.com/gig/1026136" target="_blank" rel="noopener">크몽에서 주문 · 월 90만 원</a>
         </div>
       </div>
+      <p class="kmong-note">주문·결제는 크몽 안전결제로 진행됩니다 — <a href="https://kmong.com/gig/1026136" target="_blank" rel="noopener">크몽 「AI 광고 식약처 규제 전수점검ㅣ합법 소재 리메이크」</a> · 금액은 크몽 결제 화면 기준</p>
     </div>
   </section>
 
@@ -401,9 +416,10 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
         <div class="step"><div class="s">STEP 4</div><div class="t">필요하면 시작</div><div class="d">진단 단건 또는 월간 리테이너</div></div>
       </div>
       <div class="apply-bar">
-        <div class="txt">링크 1건만 보내주세요. 점검 결과를 PDF 한 장으로 회신해 드립니다.<span>메일 제목에 [애드체크]만 적어 주셔도 됩니다.</span></div>
+        <div class="txt">링크 1건만 보내주세요. 점검 결과를 PDF 한 장으로 회신해 드립니다.<span>메일 제목에 [애드체크]만 적어 주셔도 됩니다 · 바로 맡기시려면 크몽에서 주문.</span></div>
         <div class="btns">
-          <a class="btn btn-blue" href="mailto:big140730@gmail.com?subject=%5B%EC%95%A0%EB%93%9C%EC%B2%B4%ED%81%AC%5D%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%95%A0%EB%93%9C%EC%B2%B4%ED%81%AC%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%AA%85%3A%20%0D%0A%EC%A0%90%EA%B2%80%20%EB%B0%9B%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%A7%81%ED%81%AC%201%EA%B1%B4%3A%20%0D%0A">메일로 무료 진단 신청</a>
+          <a class="btn btn-blue" href="https://kmong.com/gig/1026136" target="_blank" rel="noopener">크몽에서 바로 주문하기</a>
+          <a class="btn btn-ghost" href="mailto:big140730@gmail.com?subject=%5B%EC%95%A0%EB%93%9C%EC%B2%B4%ED%81%AC%5D%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%95%A0%EB%93%9C%EC%B2%B4%ED%81%AC%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%AA%85%3A%20%0D%0A%EC%A0%90%EA%B2%80%20%EB%B0%9B%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EB%A7%81%ED%81%AC%201%EA%B1%B4%3A%20%0D%0A">메일로 무료 진단 신청</a>
           <button class="btn btn-ghost" type="button" id="copyMail">big140730@gmail.com 복사</button>
         </div>
       </div>
@@ -425,7 +441,10 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
         <span class="mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.5 11.6L12.8 4.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="t">애드체크 AdCheck <span>· 김민준</span></span>
       </div>
-      <a class="foot-mail" href="mailto:big140730@gmail.com">big140730@gmail.com</a>
+      <div class="foot-links">
+        <a class="foot-mail" href="https://kmong.com/gig/1026136" target="_blank" rel="noopener">크몽에서 주문하기 →</a>
+        <a class="foot-mail" href="mailto:big140730@gmail.com">big140730@gmail.com</a>
+      </div>
     </div>
     <p class="foot-src">출처: 공정거래위원회 보도자료(<span class="nw">2026-05-29</span>) · 식품의약품안전처 보도자료(<span class="nw">2026-11-26</span>) · 식약처 <span class="nw">2026-12-29</span> 발표 보도(<span class="nw">2026-12-30</span>)<br>© 2026 애드체크 AdCheck</p>
   </div>
