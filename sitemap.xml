@@ -2,13 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://big140730.github.io/adcheck/</loc>
-    <lastmod>2027-01-01T17:13:00+09:00</lastmod>
+    <lastmod>2027-01-01T18:55:00+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://big140730.github.io/adcheck/scanner/</loc>
     <lastmod>2027-01-01T17:13:00+09:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://big140730.github.io/adcheck/calc/</loc>
+    <lastmod>2027-01-01T18:55:00+09:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
