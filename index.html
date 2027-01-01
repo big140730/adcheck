@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>애드체크 AdCheck — AI 광고 전수 점검 · 합법 소재 리메이크 (월 50만 원)</title>
-<meta name="description" content="AI로 만든 가짜 전문가·가상인물 광고, 식약처·공정위 기준으로 매월 전수 점검하고 합법 대체 소재 5편을 다시 만듭니다. 월 50만 원 · 무료 1건 샘플 진단 · 3초 자가진단.">
+<meta name="description" content="AI로 만든 가짜 전문가·가상인물 광고, 식약처·공정위 기준으로 매월 전수 점검하고 합법 대체 소재 5편을 다시 만듭니다. 월 50만 원 · 무료 1건 샘플 진단 · 30초 5문항 셀프체크.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#3182F6">
 <link rel="canonical" href="https://big140730.github.io/adcheck/">
@@ -97,48 +97,43 @@ h1 .blue{color:var(--blue);}
 
 /* ---------- self check ---------- */
 .check-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:0 10px 30px rgba(25,31,40,.05);}
-.q-list{display:flex;flex-direction:column;gap:8px;}
-.q-item{display:flex;align-items:center;gap:12px;padding:14px 14px;border-radius:var(--r-sm);background:var(--soft);cursor:pointer;transition:background .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent;position:relative;}
-.q-item:hover{background:#EAEDF0;}
-.q-item input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}
-.q-box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #C4CCD4;background:#fff;display:flex;align-items:center;justify-content:center;transition:background .12s ease,border-color .12s ease;}
-.q-box svg{width:15px;height:15px;opacity:0;transform:scale(.6);transition:opacity .12s ease,transform .12s ease;}
-.q-item input:checked + .q-box{background:var(--blue);border-color:var(--blue);}
-.q-item input:checked + .q-box svg{opacity:1;transform:scale(1);}
-.q-item input:focus-visible + .q-box{outline:3px solid rgba(49,130,246,.35);outline-offset:2px;}
-.q-item:has(input:checked){background:#F1F6FE;box-shadow:inset 0 0 0 1.5px rgba(49,130,246,.35);}
-.q-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
-.q-text b{font-size:16px;font-weight:700;letter-spacing:-0.02em;line-height:1.3;}
-.q-text span{font-size:13.5px;color:var(--muted2);font-weight:500;line-height:1.4;letter-spacing:-0.01em;}
-.q-lv{flex:none;font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;letter-spacing:-0.01em;white-space:nowrap;}
-.q-lv.ban{background:var(--ban-bg);color:var(--ban);}
-.q-lv.lab{background:var(--lab-bg);color:var(--lab);}
-.q-lv.cau{background:var(--cau-bg);color:var(--cau);}
+.chk-list{display:flex;flex-direction:column;gap:8px;}
+.chk{position:relative;display:flex;align-items:flex-start;gap:11px;padding:14px 15px;border-radius:var(--r-sm);background:var(--soft);border:1.5px solid transparent;cursor:pointer;transition:background .15s ease,border-color .15s ease;-webkit-tap-highlight-color:transparent;}
+.chk:hover{border-color:#C4CCD4;}
+.chk input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}
+.chk .box{flex:none;width:21px;height:21px;border-radius:6px;border:2px solid #C4CCD4;background:#fff;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:border-color .12s ease,background .12s ease;}
+.chk .box:after{content:"";width:10px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) scale(0);transition:transform .12s ease;margin-top:-2px;}
+.chk input:checked + .box{background:var(--blue);border-color:var(--blue);}
+.chk input:checked + .box:after{transform:rotate(-45deg) scale(1);}
+.chk input:focus-visible + .box{outline:3px solid rgba(49,130,246,.35);outline-offset:2px;}
+.chk:has(input:checked){background:var(--blue-soft);border-color:var(--blue);}
+.chk .ct{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.chk .cn{font-size:15px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);line-height:1.3;}
+.chk .cd{font-size:13px;font-weight:500;color:var(--muted2);letter-spacing:-0.01em;line-height:1.45;}
+.chk:has(input:checked) .cn{color:var(--blue-dark);}
 
 .result{margin-top:16px;border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--soft);padding:20px;transition:background .18s ease,border-color .18s ease;}
-.result[data-grade="banned"]{background:var(--ban-bg);border-color:var(--ban-line);}
-.result[data-grade="label"]{background:var(--lab-bg);border-color:var(--lab-line);}
-.result[data-grade="caution"]{background:var(--cau-bg);border-color:var(--cau-line);}
-.result[data-grade="pass"]{background:var(--ok-bg);border-color:var(--ok-line);}
+.result[data-grade="high"]{background:var(--ban-bg);border-color:var(--ban-line);}
+.result[data-grade="mid"]{background:var(--cau-bg);border-color:var(--cau-line);}
+.result[data-grade="low"]{background:var(--ok-bg);border-color:var(--ok-line);}
 .res-top{display:flex;align-items:center;gap:12px;}
 .grade{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:78px;padding:10px 14px;border-radius:999px;font-size:16px;font-weight:800;letter-spacing:-0.02em;background:#fff;color:var(--muted);border:1.5px solid var(--line);}
-.result[data-grade="banned"] .grade{background:var(--ban);color:#fff;border-color:var(--ban);}
-.result[data-grade="label"] .grade{background:var(--lab);color:#fff;border-color:var(--lab);}
-.result[data-grade="caution"] .grade{background:var(--cau);color:#fff;border-color:var(--cau);}
-.result[data-grade="pass"] .grade{background:var(--ok);color:#fff;border-color:var(--ok);}
+.result[data-grade="high"] .grade{background:var(--ban);color:#fff;border-color:var(--ban);}
+.result[data-grade="mid"] .grade{background:var(--cau);color:#fff;border-color:var(--cau);}
+.result[data-grade="low"] .grade{background:var(--ok);color:#fff;border-color:var(--ok);}
 .res-title{font-size:17px;font-weight:800;letter-spacing:-0.025em;line-height:1.35;}
 .res-action{margin-top:8px;font-size:15px;font-weight:600;color:var(--ink2);letter-spacing:-0.02em;line-height:1.5;}
 .res-action b{font-weight:800;}
 .res-items{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px;}
 .res-items li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.45;color:var(--ink2);font-weight:500;background:rgba(255,255,255,.72);border-radius:10px;padding:10px 12px;}
 .res-items li .lv{flex:none;font-size:11.5px;font-weight:700;padding:3px 7px;border-radius:6px;margin-top:1px;white-space:nowrap;}
-.res-items li .lv.ban{background:var(--ban);color:#fff;}
-.res-items li .lv.lab{background:var(--lab);color:#fff;}
-.res-items li .lv.cau{background:var(--cau);color:#fff;}
+.res-items li .lv.mid{background:var(--cau);color:#fff;}
 .res-items li b{color:var(--ink);font-weight:700;}
 .res-cta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;}
 .res-cta .btn{flex:1 1 auto;}
-.res-note{margin-top:12px;font-size:12.5px;color:var(--muted2);font-weight:500;line-height:1.5;letter-spacing:-0.01em;}
+.reset-link{margin-top:12px;display:inline-block;background:none;border:0;padding:2px 0;font-size:13.5px;font-weight:600;color:var(--muted2);text-decoration:underline;letter-spacing:-0.01em;}
+.reset-link:hover{color:var(--ink);}
+.res-note{margin-top:10px;font-size:12.5px;color:var(--muted2);font-weight:500;line-height:1.5;letter-spacing:-0.01em;}
 .res-note b{font-weight:700;color:var(--muted);}
 
 /* ---------- deliver ---------- */
@@ -248,10 +243,10 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
   .fact .lab{margin-top:8px;}
   .sec{padding:36px 0 0;}
   .check-card{padding:14px;}
-  .q-item{padding:12px 12px;gap:10px;align-items:flex-start;}
-  .q-box{margin-top:1px;}
-  .q-text b{font-size:15px;}
-  .q-text span{font-size:13px;}
+  .chk{padding:12px;gap:9px;}
+  .chk .cn{font-size:14px;}
+  .chk .cd{font-size:12.5px;}
+  .reset-link{margin-top:10px;}
   .result{padding:16px;}
   .res-top{flex-direction:row;align-items:center;}
   .grade{min-width:66px;padding:8px 12px;font-size:14.5px;}
@@ -302,10 +297,10 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
       <p class="sub"><b>월 50만 원</b> · 전수 점검 + 합법 대체 소재 월 5편 · <b>무료 1건 샘플 진단</b></p>
       <div class="hero-cta">
         <a class="btn btn-blue btn-lg" href="https://kmong.com/gig/1026136" target="_blank" rel="noopener">크몽에서 바로 주문 · 19만 원부터</a>
-        <a class="btn btn-ghost btn-lg" href="#check">3초 자가진단 해보기</a>
+        <a class="btn btn-ghost btn-lg" href="#check">30초 셀프체크 해보기</a>
         <a class="btn btn-ghost btn-lg" href="assets/adcheck_proposal_20261230.pdf" target="_blank" rel="noopener">제안서 PDF 보기</a>
       </div>
-      <p class="hero-note">로그인·회원가입 없음 · 자가진단은 서버로 아무것도 보내지 않습니다 · 결제는 크몽 안전결제.</p>
+      <p class="hero-note">로그인·회원가입 없음 · 셀프체크는 서버로 아무것도 보내지 않습니다 · 결제는 크몽 안전결제.</p>
     </div>
   </section>
 
@@ -333,54 +328,51 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
 
   <section class="sec" id="check">
     <div class="wrap">
-      <div class="sec-head"><h2>3초 무료 자가진단</h2><span class="tag">체크만 하면 위험 등급이 바로</span></div>
-      <p class="sec-lead">지금 돌리고 있는 광고·릴스·상세페이지에 해당하는 항목을 모두 체크해 보세요.</p>
+      <div class="sec-head"><h2>화장품·건기식 광고 위험도 30초 셀프체크 (5문항)</h2><span class="tag">체크한 개수로 위험 신호를 바로</span></div>
+      <p class="sec-lead">지금 돌리고 있는 광고·릴스·상세페이지에 해당하는 항목만 체크하세요. 체크한 개수에 따라 <b>위험 신호(낮음·보통·주의)</b>와 항목별 점검 권장 포인트를 보여 드립니다. 로그인·회원가입 없이 이 브라우저 안에서만 계산합니다.</p>
       <div class="check-card">
-        <div class="q-list" id="qList">
-          <label class="q-item">
-            <input type="checkbox" data-id="q1" data-level="banned">
-            <span class="q-box"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.5 11.6L12.8 4.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="q-text"><b>의사·약사·교수 연출</b><span>흰 가운·청진기 연출, AI로 만든 전문가 이미지가 제품을 추천·보증</span></span>
-            <span class="q-lv ban">금지</span>
+        <div class="chk-list" id="chkList">
+          <label class="chk">
+            <input type="checkbox" name="adcheck5" data-key="virtual">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ct"><span class="cn">1. AI 가상인물·실존인물 혼동 소지</span><span class="cd">AI로 만든 모델·인플루언서가 실제 사람처럼 보임 · ‘가상인물’ 표시 누락 · 실존 인물의 얼굴·목소리 합성</span></span>
           </label>
-          <label class="q-item">
-            <input type="checkbox" data-id="q2" data-level="label">
-            <span class="q-box"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.5 11.6L12.8 4.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="q-text"><b>AI 가상인물 표시 누락</b><span>AI 모델·인플루언서가 ‘가상인물’ 표시 없이 등장</span></span>
-            <span class="q-lv lab">표시 필요</span>
+          <label class="chk">
+            <input type="checkbox" name="adcheck5" data-key="expert">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ct"><span class="cn">2. 의사·약사·전문가 연출 또는 추천 암시</span><span class="cd">흰 가운·청진기·연구실 배경 · “피부과 전문의가 추천”·“약사가 고른” 같은 전문가 추천·보증 암시</span></span>
           </label>
-          <label class="q-item">
-            <input type="checkbox" data-id="q3" data-level="caution">
-            <span class="q-box"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.5 11.6L12.8 4.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="q-text"><b>가상인물 체험담 표현</b><span>“먹어봤다 · 발라봤다” 식의 사용 후기·체험 형식</span></span>
-            <span class="q-lv cau">주의</span>
+          <label class="chk">
+            <input type="checkbox" name="adcheck5" data-key="disease">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ct"><span class="cn">3. 질병명·치료·완치·예방 암시 표현</span><span class="cd">여드름·변비·탈모·아토피 같은 질병명 · ‘치료·완치·예방·부작용 없음’ 같은 의약품적 표현</span></span>
           </label>
-          <label class="q-item">
-            <input type="checkbox" data-id="q4" data-level="banned">
-            <span class="q-box"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.5 11.6L12.8 4.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="q-text"><b>임상·효능 단정</b><span>“○일 만에 ○○”, 치료·완치, 부작용 없음 같은 단정 표현</span></span>
-            <span class="q-lv ban">금지</span>
+          <label class="chk">
+            <input type="checkbox" name="adcheck5" data-key="beforeafter">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ct"><span class="cn">4. 비포·애프터 또는 수치 과장</span><span class="cd">사용 전·후 대조 이미지 · “3일 만에”, “2배”, “○○% 개선” 같은 출처 없는 수치·전후 비교</span></span>
           </label>
-          <label class="q-item">
-            <input type="checkbox" data-id="q5" data-level="label">
-            <span class="q-box"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.5 11.6L12.8 4.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="q-text"><b>숏폼 상시 표기 누락</b><span>가상인물·광고 표시가 영상 끝에만 잠깐, 작게, 또는 빠짐</span></span>
-            <span class="q-lv lab">표시 필요</span>
+          <label class="chk">
+            <input type="checkbox" name="adcheck5" data-key="range">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ct"><span class="cn">5. 식약처 인정 기능성 범위를 벗어난 카피</span><span class="cd">“면역력 2배”·“다이어트”·“기초대사량 상승” 등 인정 기능성 문구를 넘어서는 효능·효과 표현</span></span>
           </label>
         </div>
 
-        <div class="result" id="result" data-grade="pass" aria-live="polite">
+        <div class="result" id="result" data-grade="low" aria-live="polite">
           <div class="res-top">
-            <span class="grade" id="gradeBadge">통과</span>
-            <div class="res-title" id="resTitle">공개 기준 5개 항목에 걸리는 것이 없습니다.</div>
+            <span class="grade" id="gradeBadge">낮음</span>
+            <div class="res-title" id="resTitle">위험 신호 0/5 — 낮음.</div>
           </div>
-          <p class="res-action" id="resAction">표현 하나하나의 위험도는 맥락에 따라 달라집니다. 링크 1건을 보내주시면 전체 소재를 무료로 점검해 드립니다.</p>
+          <p class="res-action" id="resAction">해당하는 항목만 체크해 주세요. 5문항 중 체크한 개수에 따라 <b>위험 신호(낮음·보통·주의)</b>와 항목별 점검 권장 포인트를 보여 드립니다.</p>
           <ul class="res-items" id="resItems" hidden></ul>
           <div class="res-cta">
-            <a class="btn btn-blue" id="mailBtn" href="mailto:big140730@gmail.com?subject=%5B%EC%95%A0%EB%93%9C%EC%B2%B4%ED%81%AC%5D%203%EC%B4%88%20%EC%9E%90%EA%B0%80%EC%A7%84%EB%8B%A8%20%EA%B2%B0%EA%B3%BC">이 결과 담아 메일 보내기</a>
-            <button class="btn btn-ghost" type="button" id="resetBtn">다시 체크</button>
+            <a class="btn btn-blue" id="mailBtn" href="mailto:big140730@gmail.com">이 결과 담아 무료 1건 진단 요청</a>
+            <a class="btn btn-ghost" id="rewriteBtn" href="#rewrite">Before→After 리메이크 보기</a>
+            <a class="btn btn-ghost" id="kmongBtn" href="https://kmong.com/gig/1026136" target="_blank" rel="noopener">크몽에서 주문 · #1026136</a>
           </div>
-          <p class="res-note"><b>서버 전송 없음.</b> 체크한 내용은 이 브라우저 안에서만 계산되고, 위 버튼을 누를 때만 메일 앱이 열립니다.</p>
+          <button class="reset-link" type="button" id="resetBtn">체크 다시 하기</button>
+          <p class="res-note"><b>법률 자문·식약처 심의 대행 아님 / 참고용 사전 체크.</b> 식약처·공정위 공개 기준을 바탕으로 한 참고용 위험 신호이며, 최종 판단과 책임은 광고주에게 있습니다. 체크한 항목은 이 브라우저 안에서만 계산되고 서버로 보내지 않습니다.</p>
         </div>
       </div>
     </div>
@@ -541,91 +533,124 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
 <script>
 (function(){
   var MAIL = 'big140730@gmail.com';
-  var ITEMS = [
-    {id:'q1', level:'banned', lv:'금지', name:'의사·약사·교수 연출', act:'전문가 연출 소재는 중지하고, 연출 없는 버전으로 교체하세요.'},
-    {id:'q2', level:'label', lv:'표시 필요', name:'AI 가상인물 표시 누락', act:'‘가상인물’ 표시를 첫 화면과 영상 내내 보이게 넣고, 설명란에도 같은 문구를 적으세요.'},
-    {id:'q3', level:'caution', lv:'주의', name:'가상인물 체험담 표현', act:'“먹어봤어요” 후기 형식 대신 제품·성분 정보형 카피로 바꾸세요.'},
-    {id:'q4', level:'banned', lv:'금지', name:'임상·효능 단정', act:'“○일 만에 ○○”·치료·완치·부작용 없음 표현은 삭제하고, 근거 있는 표현으로 줄이세요.'},
-    {id:'q5', level:'label', lv:'표시 필요', name:'숏폼 상시 표기 누락', act:'‘가상인물’·광고 표시를 첫 3초부터 영상 끝까지 계속 보이게 넣으세요.'}
-  ];
-  var GRADES = {
-    banned: {label:'금지', title:'지금 게시 중인 소재는 먼저 내리는 것이 안전합니다.', action:'가짜 전문가 연출·효능 단정 표현을 삭제하고, <b>합법 구성으로 다시 만든 소재</b>로 교체하세요.'},
-    label: {label:'표시 필요', title:'소재는 쓸 수 있지만 표시가 빠졌습니다.', action:'‘가상인물’ 표시를 <b>첫 화면과 영상 내내 보이게</b> 넣고, 설명란에도 같은 문구를 적으세요.'},
-    caution: {label:'주의', title:'표현만 바꾸면 위험을 크게 줄일 수 있습니다.', action:'가상인물의 체험담은 <b>“먹어봤어요” 형식 대신 제품·성분 정보형 카피</b>로 바꾸세요.'},
-    pass: {label:'통과', title:'공개 기준 5개 항목에 걸리는 것이 없습니다.', action:'표현 하나하나의 위험도는 맥락에 따라 달라집니다. <b>링크 1건</b>을 보내주시면 전체 소재를 무료로 점검해 드립니다.'}
+  var KEYS = ['virtual','expert','disease','beforeafter','range'];
+  var NAMES = {
+    virtual:'AI 가상인물·실존인물 혼동 소지',
+    expert:'의사·약사·전문가 연출 또는 추천 암시',
+    disease:'질병명·치료·완치·예방 암시 표현',
+    beforeafter:'비포·애프터 또는 수치 과장',
+    range:'식약처 인정 기능성 범위를 벗어난 카피'
   };
-  var RANK = {pass:0, caution:1, label:2, banned:3};
-  var $ = function(id){ return document.getElementById(id); };
-  var boxes = Array.prototype.slice.call(document.querySelectorAll('#qList input[type=checkbox]'));
-  var result = $('result'), badge = $('gradeBadge'), titleEl = $('resTitle'), actionEl = $('resAction'), itemsEl = $('resItems'), mailBtn = $('mailBtn'), resetBtn = $('resetBtn');
+  var POINTS = {
+    virtual:'AI 가상인물이 추천·보증하는 광고는 추천·보증 심사지침(2026-06-01 시행)에 따라 ‘가상인물’ 표시가 필요합니다. 첫 화면부터 영상 끝까지 보이게 표시하고 설명란에도 같은 문구를 넣으세요. 실존 인물의 얼굴·목소리 합성은 사용 권한 자료를 남기세요.',
+    expert:'AI로 만든 의사·약사·전문가의 추천·보증은 식약처 금지 기준(2026-11-27 시행)에 해당할 수 있습니다. 흰 가운·청진기 같은 전문가 연출과 추천 문구를 삭제하고, 연출 없는 구성으로 다시 만드세요.',
+    disease:'화장품·건강기능식품은 질병의 치료·완치·예방을 표현할 수 없습니다. 질병명과 의약품적 표현, ‘부작용 없음’ 같은 문구를 삭제하고 제품의 기능성 범위 안 문구로 바꾸세요.',
+    beforeafter:'비포·애프터 대조 이미지와 출처 없는 수치(“3일 만에”, “2배”, “○○% 개선”)는 과장·오인 표시 위험이 있습니다. 비교 기준과 시험 근거가 있는 수치만 남기고, 전후 대조 이미지는 중단하거나 근거를 함께 표시하세요.',
+    range:'식약처에서 인정받은 기능성 문구(“~에 도움을 줄 수 있음”)와 실제 함량·원료 기준을 확인하고, 그 범위를 벗어난 효능·효과 카피(“면역력 2배”, “다이어트” 등)는 삭제하세요.'
+  };
+  var state = {virtual:false, expert:false, disease:false, beforeafter:false, range:false};
+  var result = document.getElementById('result');
+  var badge = document.getElementById('gradeBadge');
+  var titleEl = document.getElementById('resTitle');
+  var actionEl = document.getElementById('resAction');
+  var itemsEl = document.getElementById('resItems');
+  var mailBtn = document.getElementById('mailBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var checks = Array.prototype.slice.call(document.querySelectorAll('#check .chk input[type=checkbox]'));
 
-  function currentState(){
-    var checked = {};
-    boxes.forEach(function(b){ if(b.checked) checked[b.getAttribute('data-id')] = true; });
-    var grade = 'pass';
-    ITEMS.forEach(function(it){
-      if(checked[it.id] && RANK[it.level] > RANK[grade]) grade = it.level;
+  function checkedKeys(){
+    return KEYS.filter(function(k){ return state[k]; });
+  }
+  function collectItems(){
+    return checkedKeys().map(function(k){
+      return {lv:'점검', cls:'mid', html:'<b>' + NAMES[k] + '</b> — ' + POINTS[k]};
     });
-    return {checked:checked, grade:grade};
   }
 
-  function buildMailto(st){
-    var g = GRADES[st.grade];
-    var checkedItems = ITEMS.filter(function(it){ return st.checked[it.id]; });
+  function evaluate(){
+    var ks = checkedKeys();
+    var n = ks.length;
+    var items = collectItems();
+    if(n <= 1){
+      return {grade:'low', badge:'낮음', score:n,
+        title:'위험 신호 ' + n + '/5 — 낮음.',
+        action:(n === 0 ? '5개 항목에 해당한다고 답한 것이 없습니다. ' : '체크된 1개 항목의 점검 권장 포인트를 먼저 확인하세요. ') + '이 셀프체크는 자주 적발되는 5개 유형만 봅니다. <b>링크 1건</b>을 보내주시면 공개 기준으로 전체 소재를 무료로 점검해 드립니다.',
+        items:items};
+    }
+    if(n <= 3){
+      return {grade:'mid', badge:'보통', score:n,
+        title:'위험 신호 ' + n + '/5 — 보통.',
+        action:'체크된 항목은 실제 적발 사례에서 반복되는 유형입니다. 각 항목의 <b>점검 권장 포인트</b>를 확인하고, 게시 중인 소재의 문구·표시부터 먼저 고치세요.',
+        items:items};
+    }
+    return {grade:'high', badge:'주의', score:n,
+      title:'위험 신호 ' + n + '/5 — 주의.',
+      action:'여러 항목이 겹칩니다. 게시 중인 소재는 먼저 내리거나 수정하고, <b>합법 범위로 다시 만든 소재</b>로 교체하는 것이 안전합니다. 체크 결과를 담아 무료 1건 진단을 신청하시면 우선순위를 PDF로 정리해 드립니다.',
+      items:items};
+  }
+
+  function buildMailto(r){
+    var ks = checkedKeys();
     var lines = [];
-    lines.push('[애드체크] 3초 자가진단 결과');
-    lines.push('위험 등급: ' + g.label);
+    lines.push('[애드체크] 화장품·건기식 광고 위험도 30초 셀프체크 결과 — 무료 1건 진단 요청');
+    lines.push('위험 신호: ' + r.badge + ' (' + ks.length + '/5)');
     lines.push('');
-    lines.push('체크한 항목 (' + checkedItems.length + '개)');
-    if(checkedItems.length === 0){
-      lines.push('- 없음 (공개 기준 5개 항목 통과)');
+    lines.push('체크한 항목 (' + ks.length + '개)');
+    if(ks.length === 0){
+      lines.push('- 없음 (5개 항목 모두 해당 없음)');
     } else {
-      checkedItems.forEach(function(it){
-        lines.push('- [' + it.lv + '] ' + it.name + ' → ' + it.act);
-      });
+      ks.forEach(function(k, i){ lines.push((i + 1) + '. ' + NAMES[k]); });
     }
     lines.push('');
-    lines.push('우선 조치: ' + g.action.replace(/<[^>]+>/g, ''));
+    lines.push('요약: ' + r.title);
+    lines.push('점검 권장: ' + r.action.replace(/<[^>]+>/g, ''));
+    lines.push('');
+    if(ks.length){
+      lines.push('항목별 점검 권장 포인트');
+      ks.forEach(function(k){ lines.push('- ' + NAMES[k] + ': ' + POINTS[k]); });
+      lines.push('');
+    }
+    lines.push('※ 법률 자문·식약처 심의 대행 아님 / 참고용 사전 체크.');
     lines.push('');
     lines.push('브랜드명: ');
     lines.push('진단받고 싶은 링크 1건: ');
-    var subject = '[애드체크] 3초 자가진단 결과 — ' + g.label + ' 등급';
+    lines.push('연락처: ');
+    var subject = '[애드체크] 무료 1건 진단 요청 — 광고 위험도 셀프체크 ' + r.badge + ' (' + ks.length + '/5)';
     return 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\r\n'));
   }
 
   function render(){
-    var st = currentState();
-    var g = GRADES[st.grade];
-    result.setAttribute('data-grade', st.grade);
-    badge.textContent = g.label;
-    titleEl.textContent = g.title;
-    actionEl.innerHTML = g.action;
-
-    var checkedItems = ITEMS.filter(function(it){ return st.checked[it.id]; });
-    if(checkedItems.length === 0){
+    var r = evaluate();
+    result.setAttribute('data-grade', r.grade);
+    badge.textContent = r.badge;
+    titleEl.textContent = r.title;
+    actionEl.innerHTML = r.action;
+    if(r.items.length){
+      itemsEl.hidden = false;
+      itemsEl.innerHTML = r.items.map(function(it){
+        return '<li><span class="lv ' + it.cls + '">' + it.lv + '</span><span>' + it.html + '</span></li>';
+      }).join('');
+    } else {
       itemsEl.hidden = true;
       itemsEl.innerHTML = '';
-    } else {
-      itemsEl.hidden = false;
-      itemsEl.innerHTML = checkedItems.map(function(it){
-        return '<li><span class="lv ' + it.level.slice(0,3) + '">' + it.lv + '</span><span><b>' + it.name + '</b> — ' + it.act + '</span></li>';
-      }).join('');
     }
-    mailBtn.setAttribute('href', buildMailto(st));
-
-    var g2 = st.grade;
-    mailBtn.className = 'btn ' + (g2 === 'pass' ? 'btn-blue' : 'btn-blue');
+    mailBtn.setAttribute('href', buildMailto(r));
   }
 
-  boxes.forEach(function(b){ b.addEventListener('change', render); });
+  checks.forEach(function(cb){
+    cb.addEventListener('change', function(){
+      state[cb.getAttribute('data-key')] = cb.checked;
+      render();
+    });
+  });
   resetBtn.addEventListener('click', function(){
-    boxes.forEach(function(b){ b.checked = false; });
+    KEYS.forEach(function(k){ state[k] = false; });
+    checks.forEach(function(cb){ cb.checked = false; });
     render();
     document.getElementById('check').scrollIntoView({behavior:'smooth', block:'start'});
   });
 
-  // copy email
-  var copyBtn = $('copyMail'), copyTimer = null;
+  var copyBtn = document.getElementById('copyMail'), copyTimer = null;
   function copied(){
     copyBtn.textContent = '복사됐어요 ✓';
     clearTimeout(copyTimer);
@@ -639,11 +664,13 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
     try { document.execCommand('copy'); copied(); } catch(e){}
     document.body.removeChild(ta);
   }
-  copyBtn.addEventListener('click', function(){
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(MAIL).then(copied, function(){ fallbackCopy(MAIL); });
-    } else { fallbackCopy(MAIL); }
-  });
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(MAIL).then(copied, function(){ fallbackCopy(MAIL); });
+      } else { fallbackCopy(MAIL); }
+    });
+  }
 
   render();
 })();
