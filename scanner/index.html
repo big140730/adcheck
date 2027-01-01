@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>광고 문구 위험표현 즉시 스캐너 — 애드체크 AdCheck</title>
+<meta name="description" content="화장품·건강기능식품 광고 문구를 붙여넣으면 질병·치료, 전문가 추천, 과장·단정, AI 가상인물·후기, 의약품 혼동 5가지 위험 표현을 브라우저 안에서 3초 만에 찾아 하이라이트합니다. 입력한 문구는 서버로 전송되지 않습니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#3182F6">
+<link rel="canonical" href="https://big140730.github.io/adcheck/scanner/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="애드체크 AdCheck">
+<meta property="og:title" content="광고 문구 위험표현 즉시 스캐너 — 애드체크 AdCheck">
+<meta property="og:description" content="광고 카피를 붙여넣으면 5가지 위험 표현을 3초 안에 찾아 하이라이트합니다. 입력 문구는 서버로 전송되지 않는 브라우저 전용 무료 도구.">
+<meta property="og:url" content="https://big140730.github.io/adcheck/scanner/">
+<meta property="og:image" content="https://big140730.github.io/adcheck/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="애드체크 AdCheck 광고 문구 위험표현 스캐너">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="광고 문구 위험표현 즉시 스캐너 — 애드체크 AdCheck">
+<meta name="twitter:description" content="화장품·건기식 광고 카피 5가지 위험 표현 즉시 스캔 · 서버 전송 없음">
+<meta name="twitter:image" content="https://big140730.github.io/adcheck/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233182F6'/%3E%3Cpath d='M7.5 16.8l5.4 5.2 11-11.6' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"애드체크 광고 문구 위험표현 즉시 스캐너","url":"https://big140730.github.io/adcheck/scanner/","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","inLanguage":"ko","description":"화장품·건강기능식품 광고 문구에서 질병·치료, 전문가 추천, 과장·단정, AI 가상인물·후기, 의약품 혼동 등 5가지 위험 표현을 브라우저 안에서 탐지하는 무료 사전 점검 도구.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"애드체크 AdCheck","url":"https://big140730.github.io/adcheck/"}}
+</script>
+<style>
+@font-face{font-family:'Pretendard';src:url('../assets/fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('../assets/fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:500 600;font-style:normal;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('../assets/fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('../assets/fonts/Pretendard-ExtraBold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap;}
+:root{
+  --blue:#3182F6;--blue-dark:#1B64DA;--blue-soft:#EAF2FE;--blue-wash:#F7FAFF;
+  --ink:#191F28;--ink2:#333D4B;--muted:#4E5968;--muted2:#6B7684;--faint:#8B95A1;
+  --line:#E5E8EB;--soft:#F2F4F6;--white:#FFFFFF;
+  --ban:#E5484D;--ban-bg:#FFF1F1;--ban-line:#FFC9CB;
+  --lab:#E86A00;--lab-bg:#FFF5EB;--lab-line:#FFD3AC;
+  --cau:#C79100;--cau-bg:#FFFBE6;--cau-line:#FFE9A8;
+  --ok:#12A150;--ok-bg:#ECFDF3;--ok-line:#B7EBCB;
+  --vio:#6D4AE0;--vio-bg:#F1EDFF;
+  --r-lg:24px;--r-md:20px;--r-sm:14px;
+  --pad:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--white);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;line-height:1.5;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 var(--pad);}
+section[id]{scroll-margin-top:72px;}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(229,232,235,.9);}
+.topbar .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.brand{display:inline-flex;align-items:center;gap:9px;flex:none;min-width:0;}
+.brand .mark{display:inline-flex;width:32px;height:32px;border-radius:10px;background:var(--blue);align-items:center;justify-content:center;flex:none;}
+.brand .ko{font-size:21px;font-weight:800;letter-spacing:-0.03em;line-height:1;white-space:nowrap;}
+.brand .en{font-size:15px;font-weight:600;color:var(--muted2);line-height:1;margin-left:1px;white-space:nowrap;}
+.topbar .cta-group{display:flex;align-items:center;gap:8px;flex:none;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:700;letter-spacing:-0.02em;border:0;transition:transform .12s ease,background .15s ease,box-shadow .15s ease;white-space:nowrap;line-height:1.2;text-align:center;}
+.btn:active{transform:scale(.98);}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(49,130,246,.22);}
+.btn-blue:hover{background:var(--blue-dark);}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);}
+.btn-ghost:hover{background:var(--soft);}
+.btn-sm{padding:11px 15px;font-size:14.5px;border-radius:12px;}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+
+/* ---------- hero ---------- */
+.hero{padding:48px 0 20px;}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--blue-soft);color:var(--blue-dark);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;letter-spacing:-0.01em;line-height:1.3;}
+h1{margin-top:18px;font-size:clamp(30px,5.1vw,56px);line-height:1.16;font-weight:800;letter-spacing:-0.035em;}
+h1 .blue{color:var(--blue);}
+.sub{margin-top:18px;font-size:clamp(16px,2.1vw,21px);color:var(--muted);font-weight:600;letter-spacing:-0.02em;line-height:1.45;}
+.sub b{color:var(--ink);font-weight:800;}
+.hero-note{margin-top:14px;font-size:13.5px;color:var(--faint);font-weight:500;line-height:1.5;}
+
+/* ---------- section head ---------- */
+.sec{padding:40px 0 0;}
+.sec-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-bottom:16px;}
+.sec-head h2{font-size:clamp(23px,3vw,31px);font-weight:800;letter-spacing:-0.03em;line-height:1.25;}
+.sec-head .tag{font-size:14.5px;color:var(--blue);font-weight:700;letter-spacing:-0.01em;}
+.sec-lead{font-size:16px;color:var(--muted);font-weight:500;margin:-6px 0 18px;letter-spacing:-0.02em;line-height:1.55;}
+.sec-lead b{color:var(--ink);font-weight:700;}
+
+/* ---------- scanner ---------- */
+.scan-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:0 10px 30px rgba(25,31,40,.05);}
+.ex-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;}
+.ex-label{font-size:13.5px;font-weight:800;color:var(--muted);letter-spacing:-0.02em;margin-right:2px;}
+.ex-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13.5px;font-weight:700;color:var(--ink2);letter-spacing:-0.02em;line-height:1.2;transition:border-color .15s ease,background .15s ease,color .15s ease;}
+.ex-btn:hover{border-color:var(--blue);color:var(--blue-dark);background:var(--blue-wash);}
+.ex-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;}
+.ex-btn .ex-tag{font-size:11px;font-weight:700;padding:2px 6px;border-radius:999px;background:var(--soft);color:var(--muted2);}
+.ex-btn[aria-pressed="true"] .ex-tag{background:rgba(255,255,255,.22);color:#fff;}
+.ex-note{flex-basis:100%;font-size:12.5px;color:var(--faint);font-weight:500;letter-spacing:-0.01em;}
+.scan-label{display:block;margin-top:14px;font-size:14.5px;font-weight:800;letter-spacing:-0.02em;}
+textarea#copyInput{display:block;width:100%;min-height:150px;margin-top:8px;resize:vertical;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--soft);padding:15px 16px;font:inherit;font-size:15.5px;font-weight:500;line-height:1.6;color:var(--ink);letter-spacing:-0.02em;outline:none;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;}
+textarea#copyInput:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(49,130,246,.16);}
+textarea#copyInput::placeholder{color:var(--faint);}
+.scan-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-top:9px;}
+.scan-meta .priv{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted2);font-weight:600;letter-spacing:-0.01em;line-height:1.45;}
+.scan-meta .priv svg{flex:none;}
+.scan-meta .right{display:flex;align-items:center;gap:10px;}
+.scan-meta .count{font-size:12.5px;color:var(--faint);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.clear-btn{background:none;border:0;padding:2px 0;font-size:13px;font-weight:600;color:var(--muted2);text-decoration:underline;letter-spacing:-0.01em;}
+.clear-btn:hover{color:var(--ink);}
+
+/* result panel */
+.result{margin-top:18px;border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--soft);padding:20px;transition:background .18s ease,border-color .18s ease;}
+.result[data-grade="high"]{background:var(--ban-bg);border-color:var(--ban-line);}
+.result[data-grade="mid"]{background:var(--cau-bg);border-color:var(--cau-line);}
+.result[data-grade="low"]{background:var(--ok-bg);border-color:var(--ok-line);}
+.res-top{display:flex;align-items:center;gap:12px;}
+.grade{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:70px;padding:10px 14px;border-radius:999px;font-size:16px;font-weight:800;letter-spacing:-0.02em;background:#fff;color:var(--muted);border:1.5px solid var(--line);}
+.result[data-grade="high"] .grade{background:var(--ban);color:#fff;border-color:var(--ban);}
+.result[data-grade="mid"] .grade{background:var(--cau);color:#fff;border-color:var(--cau);}
+.result[data-grade="low"] .grade{background:var(--ok);color:#fff;border-color:var(--ok);}
+.res-title{font-size:17px;font-weight:800;letter-spacing:-0.025em;line-height:1.35;min-width:0;}
+.res-sub{margin-top:3px;font-size:13.5px;font-weight:500;color:var(--ink2);letter-spacing:-0.015em;line-height:1.5;}
+
+.cat-summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.cat-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;background:rgba(255,255,255,.72);border:1.5px solid var(--line);font-size:12.5px;font-weight:700;color:var(--muted2);letter-spacing:-0.01em;line-height:1.2;white-space:nowrap;}
+.cat-chip .n{display:inline-flex;width:19px;height:19px;border-radius:50%;align-items:center;justify-content:center;background:var(--line);color:var(--muted2);font-size:11px;font-weight:800;flex:none;}
+.cat-chip .cnt{font-weight:800;color:var(--faint);}
+.cat-chip.hit{background:#fff;color:var(--ink);border-color:#C4CCD4;}
+.cat-chip.hit .cnt{color:var(--ink);}
+.cat-chip.c1.hit .n{background:var(--ban);color:#fff;}
+.cat-chip.c2.hit .n{background:var(--lab);color:#fff;}
+.cat-chip.c3.hit .n{background:var(--cau);color:#fff;}
+.cat-chip.c4.hit .n{background:var(--vio);color:#fff;}
+.cat-chip.c5.hit .n{background:var(--blue);color:#fff;}
+
+.hl-wrap{margin-top:14px;background:#fff;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:14px 15px;}
+.hl-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:800;color:var(--muted2);letter-spacing:.01em;margin-bottom:8px;}
+.hl-view{font-size:15.5px;line-height:1.85;font-weight:500;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:-0.01em;}
+.hl{background:var(--blue-soft);color:inherit;padding:1px 3px;border-radius:5px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+.hl.c1{background:#FFE1E2;color:#A1161B;box-shadow:inset 0 -2px 0 var(--ban);}
+.hl.c2{background:#FFE8D4;color:#8A3E00;box-shadow:inset 0 -2px 0 var(--lab);}
+.hl.c3{background:#FFF1BF;color:#6E5200;box-shadow:inset 0 -2px 0 var(--cau);}
+.hl.c4{background:#E9E2FF;color:#4326A8;box-shadow:inset 0 -2px 0 var(--vio);}
+.hl.c5{background:#DCE9FF;color:#12459B;box-shadow:inset 0 -2px 0 var(--blue);}
+.hl-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12px;color:var(--muted2);font-weight:600;}
+.hl-legend span{display:inline-flex;align-items:center;gap:5px;}
+.hl-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none;}
+
+.findings{margin-top:14px;display:flex;flex-direction:column;gap:10px;}
+.fcat{background:#fff;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:14px 15px;min-width:0;}
+.fcat-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px 8px;}
+.fcat-no{display:inline-flex;width:25px;height:25px;border-radius:8px;color:#fff;font-size:12.5px;font-weight:800;align-items:center;justify-content:center;flex:none;}
+.fcat-no.c1{background:var(--ban);}
+.fcat-no.c2{background:var(--lab);}
+.fcat-no.c3{background:var(--cau);}
+.fcat-no.c4{background:var(--vio);}
+.fcat-no.c5{background:var(--blue);}
+.fcat-name{font-size:15px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;min-width:0;}
+.fcat-count{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted2);background:var(--soft);padding:3px 9px;border-radius:999px;white-space:nowrap;}
+.find-list{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px;}
+.find-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:13.5px;line-height:1.5;color:var(--ink2);font-weight:500;background:var(--soft);border-radius:10px;padding:8px 11px;min-width:0;}
+.fphrase{font-weight:800;color:var(--ink);overflow-wrap:anywhere;}
+.fcount{font-size:11.5px;font-weight:700;color:var(--muted2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 7px;white-space:nowrap;}
+.fctx{font-size:12.5px;color:var(--muted2);word-break:break-all;min-width:0;flex:1 1 160px;}
+.fguide{margin-top:11px;padding:11px 12px;border-radius:10px;background:var(--ok-bg);border:1px solid var(--ok-line);font-size:13px;line-height:1.6;color:var(--ink2);font-weight:500;letter-spacing:-0.01em;}
+.fguide b{display:block;font-size:12px;color:var(--ok);font-weight:800;margin-bottom:3px;letter-spacing:0;}
+.fclean{background:#fff;border:1.5px solid var(--ok-line);border-radius:var(--r-sm);padding:14px 15px;font-size:13.5px;line-height:1.6;font-weight:500;color:var(--ink2);}
+.fclean b{display:block;font-size:14px;font-weight:800;color:var(--ok);margin-bottom:3px;}
+
+.res-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;}
+.res-actions .btn{flex:1 1 100%;min-width:0;}
+.btn-cta{white-space:normal;padding:15px 16px;font-size:15.5px;border-radius:14px;line-height:1.35;letter-spacing:-0.02em;}
+.copy-status{margin-top:8px;font-size:12.5px;font-weight:600;color:var(--muted2);min-height:18px;letter-spacing:-0.01em;}
+.res-links{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;font-weight:700;letter-spacing:-0.02em;}
+.res-links a{color:var(--blue-dark);}
+.res-links a:hover{text-decoration:underline;}
+.res-note{margin-top:12px;font-size:12.5px;color:var(--muted2);font-weight:500;line-height:1.55;letter-spacing:-0.01em;}
+.res-note b{font-weight:700;color:var(--muted);}
+
+/* ---------- guide cards ---------- */
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.gcard{border:1.5px solid var(--line);border-radius:var(--r-md);padding:18px 18px 16px;background:#fff;min-width:0;}
+.gcard.wide{grid-column:1/-1;}
+.gcard-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
+.gcard-no{display:inline-flex;width:26px;height:26px;border-radius:8px;color:#fff;font-size:13px;font-weight:800;align-items:center;justify-content:center;flex:none;}
+.gcard-no.c1{background:var(--ban);}
+.gcard-no.c2{background:var(--lab);}
+.gcard-no.c3{background:var(--cau);}
+.gcard-no.c4{background:var(--vio);}
+.gcard-no.c5{background:var(--blue);}
+.gcard h3{font-size:16px;font-weight:800;letter-spacing:-0.025em;line-height:1.35;}
+.gcard .gdesc{font-size:13.5px;color:var(--muted);font-weight:500;line-height:1.55;letter-spacing:-0.015em;}
+.gcard .gtip{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink2);line-height:1.6;font-weight:500;letter-spacing:-0.01em;}
+.gcard .gtip b{color:var(--ok);font-weight:800;}
+
+/* ---------- legal ---------- */
+.legal{margin-top:40px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;}
+.legal .lt{font-size:13.5px;font-weight:800;color:var(--muted);margin-bottom:5px;letter-spacing:-0.01em;}
+.legal p{font-size:13px;line-height:1.55;color:var(--muted2);letter-spacing:-0.01em;font-weight:500;}
+.legal p + p{margin-top:5px;}
+
+/* ---------- footer ---------- */
+footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;}
+.foot-brand{display:flex;align-items:center;gap:10px;}
+.foot-brand .mark{display:inline-flex;width:28px;height:28px;border-radius:9px;background:var(--blue);align-items:center;justify-content:center;flex:none;}
+.foot-brand .t{font-size:15.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink2);}
+.foot-brand .t span{color:var(--muted2);font-weight:500;}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;}
+.foot-mail{font-size:14.5px;font-weight:700;color:var(--blue-dark);letter-spacing:-0.02em;}
+.foot-src{margin-top:14px;font-size:12.5px;color:var(--faint);line-height:1.6;font-weight:500;}
+.foot-src .nw{white-space:nowrap;}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .guide-grid{grid-template-columns:1fr;}
+  .gcard.wide{grid-column:auto;}
+}
+@media (max-width:600px){
+  :root{--pad:16px;}
+  .topbar .wrap{height:56px;}
+  .brand .mark{width:29px;height:29px;border-radius:9px;}
+  .brand .ko{font-size:19px;}
+  .brand .en{font-size:13.5px;}
+  .btn-sm{padding:10px 13px;font-size:13.5px;}
+  .topbar .cta-group .btn-ghost{display:none;}
+  .hero{padding:32px 0 12px;}
+  h1{margin-top:14px;}
+  .sec{padding:34px 0 0;}
+  .scan-card{padding:14px;}
+  .ex-btn{padding:8px 11px;font-size:13px;}
+  .scan-label{margin-top:12px;}
+  textarea#copyInput{min-height:136px;padding:13px 13px;font-size:15px;}
+  .result{padding:16px;}
+  .grade{min-width:62px;padding:8px 11px;font-size:14.5px;}
+  .res-title{font-size:16px;}
+  .res-sub{font-size:13px;}
+  .hl-wrap{padding:12px 13px;}
+  .hl-view{font-size:14.5px;line-height:1.8;}
+  .fcat{padding:12px 12px 12px;}
+  .fcat-count{margin-left:0;}
+  .btn-cta{padding:14px 14px;font-size:14.5px;}
+  .gcard{padding:15px 14px 14px;}
+  .foot-row{flex-direction:column;align-items:flex-start;}
+  .sec-head h2{font-size:22px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="애드체크 AdCheck 홈">
+      <span class="mark"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.5 11.6L12.8 4.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="ko">애드체크</span><span class="en">AdCheck</span>
+    </a>
+    <div class="cta-group">
+      <a class="btn btn-ghost btn-sm" href="../#check">30초 셀프체크</a>
+      <a class="btn btn-blue btn-sm" href="#scan">문구 스캔하기</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">무료 도구 · 입력한 문구는 서버로 전송되지 않습니다</span>
+      <h1>광고 문구, 붙여넣으면<br><span class="blue">3초 안에 위험 표현</span>을 찾아냅니다</h1>
+      <p class="sub">화장품·건강기능식품(이너뷰티) 광고 카피에서 자주 문제 되는 <b>5가지 위험 표현</b>을 브라우저 안에서 바로 탐지하고, 안전한 표현으로 바꾸는 방향을 안내합니다.</p>
+      <p class="hero-note">로그인·회원가입 없음 · 이 브라우저 안에서만 분석 · 패턴 매칭 기반 참고용 사전 점검</p>
+    </div>
+  </section>
+
+  <section class="sec" id="scan">
+    <div class="wrap">
+      <div class="sec-head"><h2>광고 문구 위험표현 즉시 스캐너</h2><span class="tag">브라우저에서만 동작</span></div>
+      <p class="sec-lead">광고·릴스·상세페이지에 쓰려는 문구를 그대로 붙여넣어 보세요. 입력하는 동안 <b>질병·치료 / 전문가 추천 / 과장·단정 / AI 가상인물·후기 / 의약품 혼동</b> 5가지 유형을 실시간으로 찾아 하이라이트합니다.</p>
+
+      <div class="scan-card">
+        <div class="ex-bar" id="exBar">
+          <span class="ex-label">예시 카피로 바로 체험</span>
+          <button class="ex-btn" type="button" data-example="cosmetic" aria-pressed="false">화장품 예시<span class="ex-tag">가상</span></button>
+          <button class="ex-btn" type="button" data-example="supplement" aria-pressed="false">건기식 예시<span class="ex-tag">가상</span></button>
+          <button class="ex-btn" type="button" data-example="inner" aria-pressed="false">이너뷰티 예시<span class="ex-tag">가상</span></button>
+          <span class="ex-note">※ 예시 3종은 위험 표현을 보여 드리기 위해 만든 가상 문구이며, 특정 브랜드·제품의 실제 광고가 아닙니다.</span>
+        </div>
+
+        <label class="scan-label" for="copyInput">확인할 광고 문구 붙여넣기</label>
+        <textarea id="copyInput" spellcheck="false" autocomplete="off" maxlength="6000" placeholder="예) 피부과 전문의가 추천하는 세럼, 3일 만에 여드름 완치…&#10;확인하고 싶은 광고 카피를 이곳에 붙여넣으면 바로 스캔됩니다."></textarea>
+
+        <div class="scan-meta">
+          <span class="priv">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" stroke="#6B7684" stroke-width="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 015 0V7" stroke="#6B7684" stroke-width="1.6" stroke-linecap="round"/></svg>
+            입력한 문구는 서버로 전송·저장되지 않고 이 브라우저 안에서만 분석됩니다.
+          </span>
+          <span class="right"><span class="count" id="charCount">0자</span><button class="clear-btn" type="button" id="clearBtn">지우기</button></span>
+        </div>
+
+        <div class="result" id="result" data-grade="idle" aria-live="polite">
+          <div class="res-top">
+            <span class="grade" id="gradeBadge">대기</span>
+            <div>
+              <div class="res-title" id="resTitle">문구를 입력하면 바로 위험 표현을 찾아냅니다.</div>
+              <div class="res-sub" id="resSub">예시 카피 3종 중 하나를 누르거나, 확인할 광고 문구를 붙여넣어 보세요.</div>
+            </div>
+          </div>
+
+          <div class="cat-summary" id="catSummary" hidden></div>
+
+          <div class="hl-wrap" id="hlWrap" hidden>
+            <div class="hl-label"><span>하이라이트된 문구</span><span id="hlCount"></span></div>
+            <div class="hl-view" id="hlView"></div>
+            <div class="hl-legend" id="hlLegend"></div>
+          </div>
+
+          <div class="findings" id="findings" hidden></div>
+
+          <div class="res-actions">
+            <button class="btn btn-ghost" type="button" id="copyReport" disabled>결과 리포트 복사</button>
+            <a class="btn btn-blue btn-cta" id="kmongCta" href="https://kmong.com/gig/1026136" target="_blank" rel="noopener">전체 소재 전수 점검·대체 소재 5편 의뢰하기 → 크몽 #1026136</a>
+          </div>
+          <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+          <div class="res-links">
+            <a href="../">← 애드체크 홈으로</a>
+            <a href="../#check">30초 셀프체크 해보기 →</a>
+          </div>
+          <p class="res-note"><b>법률 자문·식약처/공정위 공식 심의 대행이 아닌 패턴 매칭 기반 참고용 사전 점검입니다.</b> 문맥·이미지·영상 연출은 판단하지 않으며, 적발 여부를 약속하지 않습니다. 최종 판단과 게시 책임은 광고주에게 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="guide">
+    <div class="wrap">
+      <div class="sec-head"><h2>5가지 위험 유형과 안전한 표현 전환 가이드</h2><span class="tag">참고용</span></div>
+      <p class="sec-lead">스캐너가 찾는 5가지 유형과, 걸린 표현을 <b>안전한 표현</b>으로 바꿀 때의 방향입니다. 법률 판단이 아닌 참고용 가이드이며, 실제 문구는 제품의 인정 기능성 범위와 사실 근거를 확인해 정하세요.</p>
+      <div class="guide-grid">
+        <div class="gcard">
+          <div class="gcard-head"><span class="gcard-no c1">1</span><h3>질병 예방·치료 효능 암시</h3></div>
+          <p class="gdesc">여드름·아토피·비염·지방간·치매·변비 같은 질병명, 그리고 ‘치료·완치·예방’처럼 의약품 효능으로 읽히는 표현입니다.</p>
+          <div class="gtip"><b>바꾸는 방향</b> 질병명과 치료·완치·예방 표현 대신 식약처 인정 기능성 범위 안의 문구로. 예: 화장품 ‘피부의 수분 공급에 도움을 줄 수 있음’ / 건기식 ‘배변활동 원활에 도움을 줄 수 있음’.</div>
+        </div>
+        <div class="gcard">
+          <div class="gcard-head"><span class="gcard-no c2">2</span><h3>전문가·의료인 추천/보증 표현</h3></div>
+          <p class="gdesc">‘의사 추천’ ‘약사 보증’ ‘병원 인증’ ‘교수 개발’ 같은 권위 표현과 흰 가운·청진기·연구실 배경 같은 전문가 연출입니다.</p>
+          <div class="gtip"><b>바꾸는 방향</b> 권위 표현은 삭제하고, 사실 근거가 있을 때만 ‘시험 결과’ ‘식약처 인정 기능성 원료’ ‘전성분·함량’처럼 확인 가능한 정보로 바꿉니다.</div>
+        </div>
+        <div class="gcard">
+          <div class="gcard-head"><span class="gcard-no c3">3</span><h3>절대·과장·단정 표현</h3></div>
+          <p class="gdesc">비율·배수·시간 약속, ‘부작용 없음’, 영구·즉시 효과, 최상급·하나뿐인 것처럼 말하는 표현처럼 과장·오인 소지가 있는 단정입니다.</p>
+          <div class="gtip"><b>바꾸는 방향</b> 숫자는 비교 기준과 시험 근거가 있을 때만 쓰고, ‘~에 도움을 줄 수 있음’처럼 실제 기능성 범위에 맞춘 표현으로 낮춥니다. 전후 대조 이미지는 근거를 함께 표시합니다.</div>
+        </div>
+        <div class="gcard">
+          <div class="gcard-head"><span class="gcard-no c4">4</span><h3>AI 가상인물·후기 미표기 의심</h3></div>
+          <p class="gdesc">AI 모델·가상인물의 등장, 체험단 후기·리얼 후기·실사용 인증·전후 사진처럼 가상인물의 체험담이나 미표기 광고가 의심되는 키워드입니다.</p>
+          <div class="gtip"><b>바꾸는 방향</b> 가상인물이 나오면 첫 화면부터 끝까지 인물 가까이에 ‘가상인물’을 계속 표시하고, 제목·설명란 앞부분에 ‘AI를 기반으로 생성된 가상인물이 포함된 게시물입니다.’ 같은 문구를 넣습니다. 체험담 대신 제품·성분 정보형으로 전환합니다.</div>
+        </div>
+        <div class="gcard wide">
+          <div class="gcard-head"><span class="gcard-no c5">5</span><h3>의약품·건기식 혼동 표현</h3></div>
+          <p class="gdesc">‘먹는 보톡스’ ‘지방 분해’ ‘호르몬 조절’ ‘처방급’처럼 건강기능식품·화장품이 의약품처럼 읽히게 하는 표현입니다.</p>
+          <div class="gtip"><b>바꾸는 방향</b> 의약품 연상 표현은 삭제하고, ‘식약처 인정 기능성 원료 ○○ 함유’ ‘1일 ○회 ○정’처럼 제품 사실과 인정 기능성 범위 안의 문구로 바꿉니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="legal">
+      <div class="lt">법적 경계 안내</div>
+      <p>이 스캐너는 법률 자문이나 식약처·공정위 등 기관의 공식 광고심의를 대신하지 않습니다. 공개된 기준을 바탕으로 한 패턴 매칭 기반의 참고용 사전 점검 도구이며, 문맥·이미지·영상 연출은 판단하지 않습니다. 적발 여부를 약속하지 않으며, 최종 법적 판단과 게시·심의 책임은 광고주에게 있습니다.</p>
+      <p>입력한 문구는 서버로 전송·저장되지 않습니다. 스캔은 사용자의 브라우저 안에서만 실행됩니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-brand">
+        <span class="mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.5 11.6L12.8 4.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="t">애드체크 AdCheck <span>· 김민준</span></span>
+      </div>
+      <div class="foot-links">
+        <a class="foot-mail" href="../">애드체크 홈 →</a>
+        <a class="foot-mail" href="../#check">30초 셀프체크 →</a>
+        <a class="foot-mail" href="mailto:big140730@gmail.com">big140730@gmail.com</a>
+      </div>
+    </div>
+    <p class="foot-src">출처: 공정거래위원회 보도자료(<span class="nw">2026-05-29</span>) · 식품의약품안전처 보도자료(<span class="nw">2026-11-26</span>) · 식약처 <span class="nw">2026-12-29</span> 발표 보도(<span class="nw">2026-12-30</span>)<br>© 2026 애드체크 AdCheck</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var MAIL = 'big140730@gmail.com';
+  var KMONG = 'https://kmong.com/gig/1026136';
+
+  var CATS = [
+    {
+      no: '①', short: '질병·치료', name: '질병 예방·치료 효능 암시', cls: 'c1',
+      guide: '질병명(여드름·아토피·변비 같은)과 ‘치료·완치·예방’ 대신, 식약처 인정 기능성 범위 안의 표현으로 바꾸세요. 예: 화장품 ‘피부의 수분 공급에 도움을 줄 수 있음’ / 건기식 ‘배변활동 원활에 도움을 줄 수 있음’. 질병명을 쓴다면 제품 효능이 아닌 일반 설명인지 다시 확인하세요.',
+      patterns: [
+        /(치매|비염|지방간|아토피|여드름|탈모|변비|설사|두통|불면증|당뇨|고혈압|관절염|피부염|건선|위염|식도염|우울증|불안장애|빈혈|골다공증|생리통|갱년기|다한증|무좀|습진|대상포진|축농증|중이염|천식|기관지염|치주염|구내염|질염|방광염|전립선염|모낭염|비만)/g,
+        /(완치|치료|치유|예방|억제|항염|소염|살균|항균|재발\s?방지|질환|병원균)/g,
+        /(증상\s?(개선|완화)|통증\s?(완화|제거|감소)|염증\s?(제거|억제|치료))/g
+      ]
+    },
+    {
+      no: '②', short: '전문가 추천', name: '전문가·의료인 추천/보증 표현', cls: 'c2',
+      guide: '‘의사·약사 추천’, ‘병원 인증’, ‘교수 개발’ 같은 권위 표현은 삭제하세요. 사실 근거가 있을 때만 ‘○○ 시험 결과’ ‘식약처 인정 기능성 원료’ ‘전성분·함량’처럼 확인 가능한 정보로 바꾸고, AI로 만든 전문가 연출(흰 가운·청진기·연구실 배경)은 구성에서 빼세요.',
+      patterns: [
+        /(?:(?:피부과|성형외과|가정의학과|내과|소아과|산부인과|비뇨기과)\s?)?(?:의사|약사|의료진|의료인|전문의|한의사|한의원|병원|약국|교수|연구진|연구팀|박사|학회|원장|전문가)(?:님)?\s*(?:가|이|은|는|의|에서|측|들)?\s*(?:(?:직접|강력|적극|공동)\s*)?(?:추천|보증|인증|개발|고른|검증|입증|선정|만든|제조|테스트)/g,
+        /(피부과\s?전문의|성형외과\s?전문의|가정의학과\s?전문의|흰\s?가운|청진기|연구실\s?배경|전문가\s?(?:추천|보증|인증)|의료인\s?(?:추천|보증)|의사\s?(?:추천|보증|인증)|약사\s?(?:추천|보증|인증)|교수\s?(?:개발|추천|보증)|병원\s?(?:인증|추천|보증|개발)|임상\s?(?:시험|완료|검증)|식약처\s?인증|FDA\s?(?:승인|인증))/g
+      ]
+    },
+    {
+      no: '③', short: '과장·단정', name: '절대·과장·단정 표현', cls: 'c3',
+      guide: '숫자·시간·배수 약속은 비교 기준과 시험 근거가 있을 때만 쓰고, 전후 대조 이미지는 근거를 함께 표시하세요. ‘부작용 없음’ 대신 ‘사용 전 성분·주의사항 확인’ 안내를, 즉시·영구 표현 대신 ‘~에 도움을 줄 수 있음’처럼 실제 기능성 범위에 맞춘 표현으로 낮추세요.',
+      patterns: [
+        /100\s?%/g,
+        /(무조건|완벽(?:한|히|하게)?|영구\s?(?:적)?|영원\s?(?:히|한)|최고(?:의)?|최초|유일|절대|반드시|확실\s?(?:히|하게|한|효과)?|독보적|넘버\s?원|No\.?\s?1|1위)/g,
+        /부작용\s?(?:이|은|도)?\s?없(?:음|는|어요|습니다|이|게|다|고|으며|다는|다고|이요|지요)?/g,
+        /(무자극|무\s?자극|0%\s?자극|즉시\s?(?:효과|개선|반응|흡수|진정|사라)|즉효)/g,
+        /(?:\d+\s?(?:일|주|시간|분|개월|달|초)\s?만에|(?:하루|이틀|사흘|일주일)\s?만에)/g,
+        /(?:\d+(?:\.\d+)?\s?(?:배|%)\s?(?:개선|감소|상승|증가|향상|줄|줄어|올라|빠지)|(?:2|3|5|10)배)/g,
+        /(?:\d+(?:\.\d+)?\s?(?:kg|킬로)\s?(?:감량|빠지|빠졌|빼|줄)|체중\s?감량\s?성공)/g
+      ]
+    },
+    {
+      no: '④', short: 'AI·후기', name: 'AI 가상인물·후기 미표기 의심', cls: 'c4',
+      guide: 'AI 가상인물이 등장하면 첫 화면부터 끝까지 인물 가까이에 ‘가상인물’을 계속 표시하고, 제목·설명란 앞부분에 ‘AI를 기반으로 생성된 가상인물이 포함된 게시물입니다.’ 같은 문구를 넣으세요. 가상인물에게 체험담·후기·전후 사진을 말하게 하지 말고 제품·성분 정보형으로 바꾸고, 실제 근거가 없는 체험단·실사용 인증 문구는 삭제하세요.',
+      patterns: [
+        /(체험단\s?후기|체험단|리얼\s?후기|솔직\s?후기|사용\s?후기|실사용\s?인증|실사용|내돈내산|후기|리얼\s?체험|체험담)/g,
+        /(전후\s?(?:사진|모습|비교|영상)|전\s?[·\/&]\s?후|비포\s?[·\/&\-]?\s?애프터|before\s?[\/&\-]?\s?after)/gi,
+        /(?:AI\s?(?:모델|가상인물|생성|인플루언서|배우|얼굴|합성|광고|영상|크리에이터)|가상\s?인물|가상\s?모델|버추얼|버츄얼|딥페이크)/gi,
+        /(?:써\s?봤(?:어요|는데|으니|더니|고)|사용해\s?봤(?:어요|는데|으니|더니)|먹어\s?봤(?:어요|는데|으니|더니)|발라\s?봤(?:어요|는데|으니|더니)|써\s?본|사용해\s?본|먹어\s?본|발라\s?본|나\s?\d+\s?(?:주|달|개월)\s?(?:써|먹|발라|사용))/g
+      ]
+    },
+    {
+      no: '⑤', short: '의약품 혼동', name: '의약품·건기식 혼동 표현', cls: 'c5',
+      guide: '‘먹는 보톡스’ ‘처방급’ ‘지방 분해’ ‘호르몬 조절’ 같은 의약품 연상 표현은 삭제하세요. ‘식약처 인정 기능성 원료 ○○ 함유’ ‘1일 ○회 ○정’처럼 제품 사실과 인정 기능성 범위 안의 문구로 바꾸고, 질환이나 증상 치료를 암시하는 비교는 빼세요.',
+      patterns: [
+        /(먹는\s?(?:보톡스|필러|주사|약)|먹보톡스|보톡스|필러|지방\s?분해|지방\s?연소|지방\s?흡수\s?차단|호르몬\s?조절|처방급|처방|의약품\s?(?:급|수준)|약\s?효과|약효|다이어트약|살\s?빼는\s?약|주사\s?효과|성장호르몬|혈당\s?조절|혈압\s?조절|콜레스테롤\s?조절|독소\s?배출|해독|디톡스)/g,
+        /(갱년기\s?증상\s?완화|체지방\s?분해|먹는\s?다이어트|약국\s?비법|의사\s?처방)/g
+      ]
+    }
+  ];
+
+  var EXAMPLES = {
+    cosmetic: '피부과 전문의가 추천하는 ○○ 리페어 세럼! 여드름·아토피 치료에 도움, 3일 만에 완벽한 피부로 재생. 100% 무자극으로 부작용 없음. AI 모델이 직접 사용해본 리얼 후기까지 확인하세요.',
+    supplement: '먹는 보톡스 ○○ 다이어트 유산균. 의사가 추천하는 처방급 지방 분해 포뮬러로 비만·변비 완치! 2주 만에 8kg 감량 무조건 성공, 부작용 없이 영구 지속. 약사 보증, 체험단 후기로 검증됐습니다.',
+    inner: '20대 여성들이 선택한 이너뷰티 콜라겐 — 마시는 즉시 효과! AI 가상인물이 전하는 솔직 후기, 전후 사진 공개. 최고의 피부과 교수가 개발한 호르몬 조절 스틱으로 갱년기 증상 개선 100%.'
+  };
+
+  var GRADE_LABEL = {low: '낮음', mid: '보통', high: '주의'};
+  var GRADE_SUB = {
+    high: '여러 유형이 겹칩니다. 게시 중인 소재라면 먼저 수정하거나 내리고, 안전한 표현으로 다시 만드는 것을 권장합니다.',
+    mid: '걸린 표현이 있습니다. 아래 탐지 문구와 카테고리별 전환 가이드를 확인해 문구를 고치세요.'
+  };
+
+  var input = document.getElementById('copyInput');
+  var charCount = document.getElementById('charCount');
+  var clearBtn = document.getElementById('clearBtn');
+  var resultEl = document.getElementById('result');
+  var badgeEl = document.getElementById('gradeBadge');
+  var titleEl = document.getElementById('resTitle');
+  var subEl = document.getElementById('resSub');
+  var catSummaryEl = document.getElementById('catSummary');
+  var hlWrapEl = document.getElementById('hlWrap');
+  var hlViewEl = document.getElementById('hlView');
+  var hlCountEl = document.getElementById('hlCount');
+  var hlLegendEl = document.getElementById('hlLegend');
+  var findingsEl = document.getElementById('findings');
+  var copyBtn = document.getElementById('copyReport');
+  var copyStatus = document.getElementById('copyStatus');
+  var exBtns = Array.prototype.slice.call(document.querySelectorAll('.ex-btn'));
+
+  var last = {text: '', matches: [], counts: [0,0,0,0,0], catsHit: 0, grade: 'idle', badge: '대기'};
+  var copyTimer = null, copyStateTimer = null;
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function findMatches(text){
+    var all = [];
+    CATS.forEach(function(cat, ci){
+      cat.patterns.forEach(function(re){
+        re.lastIndex = 0;
+        var m;
+        while((m = re.exec(text)) !== null){
+          if(m[0].length === 0){ re.lastIndex++; continue; }
+          var s = m.index, t = m[0];
+          var lead = t.match(/^\s+/);
+          if(lead){ s += lead[0].length; t = t.slice(lead[0].length); }
+          t = t.replace(/\s+$/,'');
+          if(t.length) all.push({start: s, end: s + t.length, text: t, cat: ci});
+        }
+      });
+    });
+    all.sort(function(a,b){ return a.start - b.start || (b.end - b.start) - (a.end - a.start); });
+    var out = [], lastEnd = -1;
+    all.forEach(function(m){
+      if(m.start < lastEnd) return;
+      out.push(m);
+      lastEnd = m.end;
+    });
+    return out;
+  }
+
+  function gradeFor(matches){
+    var counts = [0,0,0,0,0];
+    matches.forEach(function(m){ counts[m.cat]++; });
+    var catsHit = counts.filter(function(n){ return n > 0; }).length;
+    var grade;
+    if(matches.length === 0) grade = 'low';
+    else if(matches.length <= 2 && catsHit <= 1) grade = 'low';
+    else if(matches.length >= 5 || catsHit >= 3) grade = 'high';
+    else grade = 'mid';
+    return {counts: counts, catsHit: catsHit, grade: grade};
+  }
+
+  function contextOf(text, m){
+    var a = Math.max(0, m.start - 14), b = Math.min(text.length, m.end + 18);
+    var s = text.slice(a, b).replace(/\s+/g, ' ').trim();
+    return (a > 0 ? '…' : '') + s + (b < text.length ? '…' : '');
+  }
+
+  function buildHighlight(text, matches){
+    var html = '', pos = 0, used = [];
+    matches.forEach(function(m){
+      if(m.start < pos) return;
+      html += esc(text.slice(pos, m.start));
+      html += '<mark class="hl ' + CATS[m.cat].cls + '" title="' + esc(CATS[m.cat].no + ' ' + CATS[m.cat].name) + '">' + esc(text.slice(m.start, m.end)) + '</mark>';
+      pos = m.end;
+      if(used.indexOf(m.cat) === -1) used.push(m.cat);
+    });
+    html += esc(text.slice(pos));
+    return {html: html, used: used};
+  }
+
+  function grouped(matches){
+    var groups = [];
+    CATS.forEach(function(cat, ci){
+      var list = matches.filter(function(m){ return m.cat === ci; });
+      if(!list.length) return;
+      var uniq = [], map = {};
+      list.forEach(function(m){
+        var key = m.text.replace(/\s+/g, ' ').toLowerCase();
+        if(!map[key]){
+          map[key] = {text: m.text, count: 0, start: m.start, end: m.end};
+          uniq.push(map[key]);
+        }
+        map[key].count++;
+      });
+      uniq.sort(function(a,b){ return a.start - b.start; });
+      groups.push({ci: ci, list: uniq});
+    });
+    return groups;
+  }
+
+  function renderIdle(){
+    last = {text: '', matches: [], counts: [0,0,0,0,0], catsHit: 0, grade: 'idle', badge: '대기'};
+    resultEl.setAttribute('data-grade', 'idle');
+    badgeEl.textContent = '대기';
+    titleEl.textContent = '문구를 입력하면 바로 위험 표현을 찾아냅니다.';
+    subEl.textContent = '예시 카피 3종 중 하나를 누르거나, 확인할 광고 문구를 붙여넣어 보세요.';
+    catSummaryEl.hidden = true; catSummaryEl.innerHTML = '';
+    hlWrapEl.hidden = true; hlViewEl.innerHTML = ''; hlLegendEl.innerHTML = ''; hlCountEl.textContent = '';
+    findingsEl.hidden = true; findingsEl.innerHTML = '';
+    copyBtn.disabled = true; copyBtn.textContent = '결과 리포트 복사'; copyBtn.removeAttribute('data-state');
+    copyStatus.textContent = '';
+  }
+
+  function renderResult(text, matches){
+    var g = gradeFor(matches);
+    var badge = GRADE_LABEL[g.grade];
+    last = {text: text, matches: matches, counts: g.counts, catsHit: g.catsHit, grade: g.grade, badge: badge};
+
+    resultEl.setAttribute('data-grade', g.grade);
+    badgeEl.textContent = badge;
+
+    if(matches.length === 0){
+      titleEl.textContent = '탐지된 위험 표현 없음 — 낮음';
+      subEl.textContent = '패턴에 걸리는 표현이 없습니다. 다만 문맥·이미지·영상 연출은 패턴이 판단하지 않으므로, 게시 전 전체 소재 점검을 권장합니다.';
+    } else {
+      titleEl.textContent = '위험 표현 ' + matches.length + '건 · 카테고리 ' + g.catsHit + '/5 — ' + badge;
+      subEl.textContent = GRADE_SUB[g.grade] || '적은 수지만 확인이 필요한 표현이 있습니다. 아래 탐지 문구와 전환 가이드를 확인하세요.';
+    }
+
+    // category chips
+    var chips = CATS.map(function(cat, ci){
+      var n = g.counts[ci];
+      return '<span class="cat-chip ' + cat.cls + (n > 0 ? ' hit' : '') + '"><span class="n">' + (ci + 1) + '</span>' + esc(cat.short) + ' <span class="cnt">' + n + '</span></span>';
+    }).join('');
+    catSummaryEl.innerHTML = chips;
+    catSummaryEl.hidden = false;
+
+    // highlighted copy
+    var hl = buildHighlight(text, matches);
+    hlViewEl.innerHTML = hl.html;
+    hlCountEl.textContent = matches.length ? matches.length + '곳' : '';
+    hlLegendEl.innerHTML = hl.used.map(function(ci){
+      return '<span><i style="background:' + ['#E5484D','#E86A00','#C79100','#6D4AE0','#3182F6'][ci] + '"></i>' + esc(CATS[ci].no + ' ' + CATS[ci].short) + '</span>';
+    }).join('');
+    hlWrapEl.hidden = false;
+
+    // findings grouped by category with per-category safe-expression guide
+    if(matches.length === 0){
+      findingsEl.innerHTML = '<div class="fclean"><b>탐지된 위험 표현 0건</b>패턴 목록에 걸리는 표현이 없습니다. 표현이 안전하다는 뜻은 아니므로, 게시 전에는 이미지·영상 연출과 문맥까지 포함한 전체 점검을 권장합니다.</div>';
+      findingsEl.hidden = false;
+    } else {
+      var groups = grouped(matches);
+      findingsEl.innerHTML = groups.map(function(grp){
+        var cat = CATS[grp.ci];
+        var items = grp.list.map(function(it){
+          var ctx = contextOf(text, it);
+          return '<li><span class="fphrase">' + esc(it.text) + '</span><span class="fcount">×' + it.count + '</span><span class="fctx">' + esc(ctx) + '</span></li>';
+        }).join('');
+        var total = grp.list.reduce(function(a,b){ return a + b.count; }, 0);
+        return '<div class="fcat" data-cat="' + cat.cls + '">' +
+          '<div class="fcat-head"><span class="fcat-no ' + cat.cls + '">' + (grp.ci + 1) + '</span><span class="fcat-name">' + esc(cat.no + ' ' + cat.name) + '</span><span class="fcat-count">' + total + '건</span></div>' +
+          '<ul class="find-list">' + items + '</ul>' +
+          '<div class="fguide"><b>안전한 표현 전환 가이드 · 참고용</b>' + esc(cat.guide) + '</div>' +
+          '</div>';
+      }).join('');
+      findingsEl.hidden = false;
+    }
+
+    copyBtn.disabled = false;
+    copyBtn.textContent = '결과 리포트 복사';
+    copyBtn.removeAttribute('data-state');
+    copyStatus.textContent = '';
+  }
+
+  function setActiveExample(key){
+    exBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-example') === key ? 'true' : 'false');
+    });
+  }
+
+  function runScan(fromExample){
+    var text = input.value;
+    charCount.textContent = text.length.toLocaleString('ko-KR') + '자';
+    if(!fromExample) setActiveExample(null);
+    if(!text.trim()){ renderIdle(); return; }
+    var matches = findMatches(text);
+    renderResult(text, matches);
+  }
+
+  function buildReport(){
+    var lines = [];
+    var now = new Date();
+    var stamp = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    lines.push('[애드체크] 광고 문구 위험표현 스캔 결과');
+    lines.push('스캔 시각: ' + stamp);
+    lines.push('위험 등급: ' + last.badge + ' (위험 표현 ' + last.matches.length + '건 · 카테고리 ' + last.catsHit + '/5)');
+    lines.push('');
+    lines.push('■ 카테고리별 탐지 문구');
+    if(last.matches.length === 0){
+      lines.push('- 탐지된 위험 표현이 없습니다. (패턴 매칭 기준)');
+    } else {
+      grouped(last.matches).forEach(function(grp){
+        var cat = CATS[grp.ci];
+        var total = grp.list.reduce(function(a,b){ return a + b.count; }, 0);
+        lines.push('');
+        lines.push(cat.no + ' ' + cat.name + ' — ' + total + '건');
+        grp.list.forEach(function(it){
+          lines.push('  · ' + it.text + (it.count > 1 ? ' (×' + it.count + ')' : '') + ' | 문맥: ' + contextOf(last.text, it));
+        });
+        lines.push('  → 전환 가이드: ' + cat.guide);
+      });
+    }
+    lines.push('');
+    lines.push('■ 안내');
+    lines.push('이 결과는 공개 기준을 바탕으로 한 패턴 매칭 기반 참고용 사전 점검입니다. 법률 자문·식약처/공정위 공식 심의 대행이 아니며, 문맥·이미지·영상 연출은 판단하지 않습니다. 적발 여부를 약속하지 않으며 최종 판단과 게시 책임은 광고주에게 있습니다.');
+    lines.push('입력한 문구는 서버로 전송·저장되지 않았습니다.');
+    lines.push('전체 소재 전수 점검·대체 소재 5편 의뢰: ' + KMONG);
+    lines.push('무료 스캐너: https://big140730.github.io/adcheck/scanner/');
+    return lines.join('\r\n');
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.top = '0'; ta.style.left = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function showCopied(ok){
+    copyBtn.setAttribute('data-state', ok ? 'copied' : 'failed');
+    copyBtn.textContent = ok ? '복사됐어요 ✓' : '복사 실패 — 다시 시도';
+    copyStatus.textContent = ok ? '결과 리포트를 클립보드에 복사했습니다. 크몽·메일에 붙여넣어 사용하세요.' : '브라우저가 클립보드 접근을 막았습니다. 문구를 선택해 직접 복사해 주세요.';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){
+      copyBtn.textContent = '결과 리포트 복사';
+      copyBtn.removeAttribute('data-state');
+    }, 2200);
+  }
+
+  input.addEventListener('input', function(){ runScan(false); });
+
+  exBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-example');
+      input.value = EXAMPLES[key] || '';
+      setActiveExample(key);
+      runScan(true);
+      charCount.textContent = input.value.length.toLocaleString('ko-KR') + '자';
+      resultEl.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    });
+  });
+
+  clearBtn.addEventListener('click', function(){
+    input.value = '';
+    setActiveExample(null);
+    charCount.textContent = '0자';
+    renderIdle();
+    input.focus();
+  });
+
+  copyBtn.addEventListener('click', function(){
+    if(copyBtn.disabled) return;
+    copyText(buildReport()).then(showCopied);
+  });
+
+  renderIdle();
+})();
+</script>
+</body>
+</html>
